@@ -24,6 +24,15 @@ jobs:
               git rm -q "$f"
             done
           done
+          # Join split binary parts named <file>.partNN (from <file>.partNN.b64) into <file>
+          for first in $(find posts prog-langs ai-tools -name '*.part00'); do
+            prefix="${first%.part00}"
+            rm -f "$prefix"
+            for p in $(ls "${prefix}".part[0-9][0-9] | sort); do
+              cat "$p" >> "$prefix"
+              rm -f "$p"
+            done
+          done
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A
