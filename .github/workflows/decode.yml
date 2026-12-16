@@ -23,8 +23,13 @@ jobs:
               base64 -d "$f" > "${f%.b64}"
               git rm -q "$f"
             done
+            # Staged split parts (<file>.partNN.b64hold), decoded when a .b64 push triggers this job
+            for f in $(find "$dir" -name '*.b64hold'); do
+              base64 -d "$f" > "${f%.b64hold}"
+              git rm -q "$f"
+            done
           done
-          # Join split binary parts named <file>.partNN (from <file>.partNN.b64) into <file>
+          # Join split binary parts named <file>.partNN into <file>
           for first in $(find posts prog-langs ai-tools -name '*.part00'); do
             prefix="${first%.part00}"
             rm -f "$prefix"
